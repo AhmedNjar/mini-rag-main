@@ -1,10 +1,8 @@
 from fastapi import FastAPI
-from dotenv import load_dotenv
-load_dotenv("assets/.env")
+from routes import base, data
 
-
-from src.routes.base import base_router
 
 app = FastAPI()
 
-app.include_router(base_router)
+app.include_router(base.base_router)
+app.include_router(data.data_router)
