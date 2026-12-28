@@ -30,7 +30,7 @@ async def upload_data(project_id: str, file: UploadFile, app_settings: Settings 
 
     # get project path using ProjectController
     project_dir_path = ProjectController().get_project_path(project_id)
-    file_path = data_controller.generate_unique_filename(original_filename=file.filename, project_id=project_id)
+    file_path, file_id = data_controller.generate_unique_filepath(original_filename=file.filename, project_id=project_id)
 
     # save the uploaded file to the project directory
     try:
@@ -48,5 +48,8 @@ async def upload_data(project_id: str, file: UploadFile, app_settings: Settings 
 
     return JSONResponse(
         status_code=status.HTTP_200_OK,
-        content={"message": ResponseEnums.FILE_IS_VALID_AND_MEETS_THE_REQUIREMENTS.value}
+        content={
+            "message": ResponseEnums.FILE_IS_VALID_AND_MEETS_THE_REQUIREMENTS.value,
+            "file_id": file_id
+        }
     )

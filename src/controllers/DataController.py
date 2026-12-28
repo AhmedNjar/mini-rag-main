@@ -23,9 +23,9 @@ class DataController(BaseController):
 
         return True, ResponseEnums.FILE_IS_VALID_AND_MEETS_THE_REQUIREMENTS.value
 
-    def generate_unique_filename(self, original_filename: str, project_id: str) -> str:
+    def generate_unique_filepath(self, original_filename: str, project_id: str) -> str:
         """
-        Generate a unique filename based on the original filename.
+        Generate a unique filepath based on the original filename.
         """
         random_key = self.generate_random_string(length=8)
         project_dir_path = ProjectController().get_project_path(project_id)
@@ -44,7 +44,7 @@ class DataController(BaseController):
                 random_key + "_" + cleaned_filename
             )
         
-        return new_file_path
+        return new_file_path, random_key + "_" + cleaned_filename
 
     def get_clean_filename(self, filename: str) -> str:
         """
